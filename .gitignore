@@ -1,0 +1,12 @@
+node_modules/
+dist/
+.am/
+.amaroad/
+/decks/
+exports/
+.DS_Store
+.env*
+*.log
+*.tsbuildinfo
+
+app/.vite/

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Amaroad2"
+  short_description: "Create and verify local slide decks and export 16:9 PDFs"
+  default_prompt: "Use $amaroad2 to build an animated presentation around my message and check the result in the player."

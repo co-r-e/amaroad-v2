@@ -1,0 +1,58 @@
+@import '@fontsource-variable/dm-sans';
+@import '@fontsource-variable/bodoni-moda';
+@import '@fontsource-variable/bodoni-moda/wght-italic.css';
+
+:root {
+  --sans: 'DM Sans Variable', 'Hiragino Sans', 'Yu Gothic', 'Noto Sans CJK JP', sans-serif;
+  --serif: 'Hiragino Mincho ProN', 'Yu Mincho', YuMincho, 'Noto Serif CJK JP', Georgia, serif;
+  --display: 'Bodoni Moda Variable', 'Hiragino Mincho ProN', 'Yu Mincho', serif;
+  --mono: 'SFMono-Regular', Menlo, Consolas, monospace;
+}
+.sheet {
+  color-scheme: only light;
+  container-type: inline-size;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  flex: none;
+  background-color: white;
+  font-size: 0;
+  text-align: left;
+  letter-spacing: 0;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.sheet .layer,
+.sheet .world {
+  display: block;
+  position: absolute;
+  max-width: none;
+  margin: 0;
+  box-sizing: border-box;
+  pointer-events: none;
+}
+.sheet .text {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  text-wrap: wrap;
+  line-break: strict;
+}
+.sheet .world {
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.sheet[data-preview-error]::after {
+  content: attr(data-preview-error);
+  position: absolute;
+  bottom: 4%;
+  right: 3%;
+  font: 500 3cqw var(--sans);
+  background: #1b1b1ee0;
+  color: white;
+  padding: 0.5cqw 1.5cqw;
+  border-radius: 1cqw;
+}

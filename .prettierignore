@@ -1,0 +1,8 @@
+decks/
+exports/
+dist/
+.amaroad/
+.am/
+app/.vite/
+pnpm-lock.yaml
+skills/

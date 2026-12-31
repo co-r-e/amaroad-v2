@@ -1,0 +1,110 @@
+.filmstrip {
+  width: calc(100% - 12px);
+  height: var(--film-height);
+  flex: none;
+  position: relative;
+  -webkit-user-select: none;
+  user-select: none;
+}
+.film-grip {
+  position: absolute;
+  z-index: 2;
+  inset: 0 0 auto;
+  height: 12px;
+  cursor: ns-resize;
+  touch-action: none;
+  display: grid;
+  place-items: center;
+}
+.film-grip:focus-visible {
+  outline: none;
+}
+.film-grip:focus-visible::after {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+.film-grip::after {
+  content: '';
+  width: 32px;
+  height: 3px;
+  border-radius: 2px;
+  background: var(--grip);
+  transition: background 0.18s;
+}
+.film-grip:is(:hover, :focus-visible, :active)::after {
+  background: var(--control);
+}
+.film-scroll {
+  height: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+  overscroll-behavior-x: contain;
+  scrollbar-width: thin;
+  scrollbar-color: transparent transparent;
+  overflow-anchor: none;
+}
+.film-scroll:is(:hover, :focus-within) {
+  scrollbar-color: var(--grip) transparent;
+}
+.film-track {
+  margin-inline: auto;
+  position: relative;
+  height: 100%;
+}
+.film-item {
+  position: absolute;
+  top: 12px;
+  left: calc(var(--position) * var(--pitch));
+  width: var(--pitch);
+  padding: 1px 6px 0;
+  flex-direction: column;
+  gap: 5px;
+  font-size: 12px;
+  line-height: 16px;
+  font-variant-numeric: tabular-nums;
+  color: var(--control);
+}
+.film-item .cover {
+  border-radius: 4px;
+  transition: transform 0.16s ease-out;
+  pointer-events: none;
+}
+.film-item[aria-current='page'] {
+  color: var(--highlight-text);
+  font-weight: 650;
+}
+.film-item[aria-current='page'] .cover {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}
+.film-item:focus-visible {
+  outline: none;
+}
+.film-item:focus-visible .cover {
+  outline: 2px solid var(--text);
+  outline-offset: 2px;
+}
+@media (hover: hover) {
+  .film-item:hover {
+    z-index: 1;
+    color: var(--text);
+  }
+  .film-item[aria-current='page']:hover .cover {
+    outline-color: var(--accent);
+  }
+  .film-item:first-child .cover {
+    transform-origin: left center;
+  }
+  .film-item:last-child .cover {
+    transform-origin: right center;
+  }
+  .film-item:hover .cover {
+    transform: translateY(-2px) scale(1.07);
+    box-shadow: 0 3px 10px #0008;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .film-item .cover {
+    transition: none;
+  }
+}
